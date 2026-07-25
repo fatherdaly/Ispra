@@ -4,247 +4,134 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shores &amp; Slopes — Lago Maggiore with a One-Year-Old</title>
-<meta name="description" content="24 family-friendly, nature-focused days out around Lago Maggiore, based near Ispra. Gluten-free and dairy-free aware.">
+<meta name="description" content="38 family-friendly, nature-focused days out around Lago Maggiore, based near Ispra. Gluten-free and dairy-free aware.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   :root{
-    --ink:#12302B;
-    --paper:#F1F4EE;
-    --paper-2:#E7ECE2;
-    --teal:#1F6E64;
-    --teal-deep:#144A43;
-    --gold:#C98A2C;
-    --sage:#7C9678;
-    --clay:#A6472A;
+    --ink:#12302B; --paper:#F1F4EE; --paper-2:#E7ECE2;
+    --teal:#1F6E64; --teal-deep:#144A43; --gold:#C98A2C;
+    --sage:#7C9678; --clay:#A6472A;
     --line: rgba(18,48,43,0.14);
     --radius: 14px;
     --shadow: 0 1px 2px rgba(18,48,43,0.06), 0 8px 24px -14px rgba(18,48,43,0.25);
   }
   *{box-sizing:border-box;}
   html{-webkit-text-size-adjust:100%;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Work Sans', system-ui, sans-serif;
-    line-height:1.5;
-    font-size:16px;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Work Sans', system-ui, sans-serif; line-height:1.5; font-size:16px;
+    -webkit-font-smoothing:antialiased;}
   a{color:var(--teal-deep);}
   h1,h2,h3{font-family:'Fraunces', Georgia, serif; font-weight:600; margin:0 0 .3em;}
   .wrap{max-width:700px; margin:0 auto; padding:0 18px;}
 
-  /* HERO */
-  header.hero{
-    position:relative;
+  header.hero{position:relative;
     background:linear-gradient(180deg, var(--teal-deep) 0%, var(--teal) 100%);
-    color:var(--paper);
-    padding:38px 0 30px;
-    overflow:hidden;
-  }
+    color:var(--paper); padding:38px 0 30px; overflow:hidden;}
   header.hero .wrap{position:relative; z-index:2;}
-  .contours{
-    position:absolute; inset:0; z-index:1; opacity:0.35;
-    background-repeat:no-repeat; background-position:center bottom -20px; background-size:cover;
-  }
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
-    color:var(--gold); margin-bottom:10px; display:block;
-  }
-  header.hero h1{
-    font-size:clamp(28px,7vw,40px);
-    line-height:1.05;
-    max-width:14ch;
-  }
-  header.hero p.lede{
-    font-size:16px; max-width:46ch; color:rgba(241,244,238,0.88); margin-top:10px;
-  }
-  .base-chip{
-    display:inline-flex; align-items:center; gap:8px;
-    margin-top:16px; padding:7px 12px;
+  .contours{position:absolute; inset:0; z-index:1; opacity:0.35;}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block;}
+  header.hero h1{font-size:clamp(28px,7vw,40px); line-height:1.05; max-width:14ch;}
+  header.hero p.lede{font-size:16px; max-width:46ch; color:rgba(241,244,238,0.88); margin-top:10px;}
+  .base-chip{display:inline-flex; align-items:center; gap:8px; margin-top:16px; padding:7px 12px;
     background:rgba(241,244,238,0.12); border:1px solid rgba(241,244,238,0.3);
-    border-radius:999px; font-size:13px; font-family:'IBM Plex Mono',monospace;
-  }
+    border-radius:999px; font-size:13px; font-family:'IBM Plex Mono',monospace;}
 
-  /* ALLERGY CALLOUT */
-  .callout{
-    margin:20px 0 26px;
-    background:#fff;
-    border:1px solid var(--line);
-    border-left:5px solid var(--gold);
-    border-radius:var(--radius);
-    padding:16px 18px;
-    box-shadow:var(--shadow);
-  }
+  .callout{margin:20px 0 14px; background:#fff; border:1px solid var(--line);
+    border-left:5px solid var(--gold); border-radius:var(--radius); padding:16px 18px;
+    box-shadow:var(--shadow);}
+  .callout.events{border-left-color:var(--clay);}
   .callout h2{font-size:18px; margin-bottom:8px;}
   .callout p{margin:0 0 10px; font-size:14.5px;}
   .callout p:last-child{margin-bottom:0;}
-  .callout .tag-list{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
-  .mini-badge{
-    font-family:'IBM Plex Mono', monospace; font-size:11.5px;
-    background:var(--paper-2); border:1px solid var(--line);
-    padding:3px 8px; border-radius:6px; color:var(--teal-deep);
-  }
+  .callout ul{margin:0; padding-left:18px; font-size:14.5px;}
+  .callout li{margin-bottom:6px;}
+  .tag-list{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .mini-badge{font-family:'IBM Plex Mono', monospace; font-size:11.5px;
+    background:var(--paper-2); border:1px solid var(--line); padding:3px 8px;
+    border-radius:6px; color:var(--teal-deep);}
 
-  /* FILTERS */
-  .filter-bar{
-    position:sticky; top:0; z-index:10;
-    background:rgba(241,244,238,0.94);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line);
-    padding:10px 0;
-  }
-  .filter-scroll{
-    display:flex; gap:8px; overflow-x:auto; padding:2px 18px;
-    scrollbar-width:none;
-  }
+  .filter-bar{position:sticky; top:0; z-index:10; background:rgba(241,244,238,0.95);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--line); padding:10px 0 11px;}
+  .filter-bar .wrap{padding-bottom:0;}
+  select#categorySelect{
+    width:100%; appearance:none; -webkit-appearance:none;
+    font-family:'Work Sans', sans-serif; font-size:15px; font-weight:500;
+    color:var(--teal-deep); background:#fff; border:1px solid var(--teal);
+    border-radius:10px; padding:11px 38px 11px 13px; cursor:pointer;
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231F6E64' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center;}
+  .filter-scroll{display:flex; gap:8px; overflow-x:auto; padding:9px 18px 2px; scrollbar-width:none;}
   .filter-scroll::-webkit-scrollbar{display:none;}
-  .chip{
-    flex:none;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px;
-    padding:8px 13px;
-    border-radius:999px;
-    border:1px solid var(--teal);
-    background:transparent;
-    color:var(--teal-deep);
-    cursor:pointer;
-    white-space:nowrap;
-  }
-  .chip[aria-pressed="true"]{
-    background:var(--teal); color:#fff;
-  }
-  .chip.star-chip[aria-pressed="true"]{
-    background:var(--gold); border-color:var(--gold);
-  }
+  .chip{flex:none; font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    padding:8px 13px; border-radius:999px; border:1px solid var(--teal);
+    background:transparent; color:var(--teal-deep); cursor:pointer; white-space:nowrap;}
+  .chip[aria-pressed="true"]{background:var(--teal); color:#fff;}
+  .chip.star-chip[aria-pressed="true"]{background:var(--gold); border-color:var(--gold);}
 
-  /* LIST */
-  main{padding-top:22px; padding-bottom:10px;}
-  .section-title{
-    font-size:13px; font-family:'IBM Plex Mono',monospace;
-    letter-spacing:.1em; text-transform:uppercase; color:var(--sage);
-    margin:26px 0 10px;
-  }
+  main{padding-top:20px; padding-bottom:10px;}
+  .section-title{font-size:13px; font-family:'IBM Plex Mono',monospace; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--sage); margin:8px 0 12px;}
   ol.day-list{list-style:none; margin:0; padding:0;}
-  li.day{
-    margin-bottom:12px;
-    border-left:3px dashed var(--sage);
-    padding-left:14px;
-    position:relative;
-  }
-  li.day::before{
-    content:"";
-    position:absolute; left:-6px; top:22px;
-    width:9px; height:9px; border-radius:50%;
-    background:var(--gold); border:2px solid var(--paper);
-  }
+  li.day{margin-bottom:12px; border-left:3px dashed var(--sage); padding-left:14px; position:relative;}
+  li.day::before{content:""; position:absolute; left:-6px; top:22px; width:9px; height:9px;
+    border-radius:50%; background:var(--gold); border:2px solid var(--paper);}
   li.day.hidden{display:none;}
-  details.card{
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-    overflow:hidden;
-  }
+  details.card{background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); overflow:hidden;}
   details.card[open]{border-color:var(--teal);}
-  summary{
-    list-style:none;
-    cursor:pointer;
-    padding:14px 16px;
-    display:flex;
-    align-items:flex-start;
-    gap:10px;
-  }
+  summary{list-style:none; cursor:pointer; padding:14px 16px; display:flex;
+    align-items:flex-start; gap:10px;}
   summary::-webkit-details-marker{display:none;}
-  .num{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px; font-weight:600;
-    color:var(--sage);
-    margin-top:5px;
-    min-width:20px;
-  }
+  .num{font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600;
+    color:var(--sage); margin-top:5px; min-width:20px;}
   .icon{font-size:22px; line-height:1; margin-top:1px;}
-  .summary-text{flex:1;}
+  .summary-text{flex:1; min-width:0;}
   .summary-text h3{font-size:17px; margin-bottom:5px;}
   .badges{display:flex; gap:6px; flex-wrap:wrap;}
-  .badge{
-    font-family:'IBM Plex Mono', monospace; font-size:11px;
-    background:var(--paper-2); color:var(--teal-deep);
-    padding:3px 7px; border-radius:6px; border:1px solid var(--line);
-    white-space:nowrap;
-  }
-  .star-btn{
-    appearance:none; border:none; background:none; cursor:pointer;
-    font-size:20px; line-height:1; padding:2px 4px; margin-top:0;
-    color:var(--paper-2); filter:grayscale(1) opacity(0.55);
-  }
+  .badge{font-family:'IBM Plex Mono', monospace; font-size:11px; background:var(--paper-2);
+    color:var(--teal-deep); padding:3px 7px; border-radius:6px; border:1px solid var(--line);
+    white-space:nowrap;}
+  .star-btn{appearance:none; border:none; background:none; cursor:pointer; font-size:20px;
+    line-height:1; padding:2px 4px; color:var(--paper-2); filter:grayscale(1) opacity(0.55);}
   .star-btn[aria-pressed="true"]{filter:none; color:var(--gold);}
-  .chevron{
-    font-size:13px; color:var(--sage); margin-top:6px; transition:transform .2s;
-  }
+  .chevron{font-size:13px; color:var(--sage); margin-top:6px; transition:transform .2s;}
   details[open] .chevron{transform:rotate(90deg);}
-  .card-body{
-    padding:0 16px 18px 16px;
-    border-top:1px solid var(--line);
-    margin-top:2px;
-    padding-top:12px;
-  }
+  .card-body{padding:12px 16px 18px; border-top:1px solid var(--line); margin-top:2px;}
   .card-body p{margin:0 0 10px; font-size:14.5px;}
-  .eating{
-    background:var(--paper);
-    border-radius:10px;
-    padding:10px 12px;
-    font-size:14px;
-  }
+  .src{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--clay); display:block; margin-bottom:5px;}
+  .eating{background:var(--paper); border-radius:10px; padding:10px 12px; font-size:14px;}
   .eating strong{color:var(--clay); font-family:'Fraunces',serif; font-weight:600;}
 
-  .empty-state{
-    text-align:center; padding:40px 16px; color:var(--sage); font-size:14.5px; display:none;
-  }
+  .empty-state{text-align:center; padding:40px 16px; color:var(--sage); font-size:14.5px; display:none;}
   .empty-state.show{display:block;}
 
-  /* MAP */
   .map-section{padding:34px 0 6px;}
   .map-section h2{font-size:20px; margin-bottom:6px;}
   .map-section p{font-size:14px; color:var(--sage); margin:0 0 12px;}
-  #map{
-    height:420px; width:100%;
-    border-radius:var(--radius);
-    border:1px solid var(--line);
-    box-shadow:var(--shadow);
-    background:var(--paper-2);
-  }
+  #map{height:420px; width:100%; border-radius:var(--radius); border:1px solid var(--line);
+    box-shadow:var(--shadow); background:var(--paper-2);}
   .leaflet-div-icon{background:transparent !important; border:none !important;}
-  .num-pin span{
-    display:flex; align-items:center; justify-content:center;
-    width:26px; height:26px; border-radius:50%;
-    background:var(--teal); border:2px solid #fff; color:#fff;
+  .num-pin span{display:flex; align-items:center; justify-content:center; width:26px; height:26px;
+    border-radius:50%; background:var(--teal); border:2px solid #fff; color:#fff;
     font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:700;
-    box-shadow:0 2px 6px rgba(18,48,43,0.4);
-  }
+    box-shadow:0 2px 6px rgba(18,48,43,0.4);}
   .num-pin.is-starred span{background:var(--gold);}
   .leaflet-popup-content{font-family:'Work Sans', sans-serif; font-size:13.5px; line-height:1.4;}
   .leaflet-popup-content strong{font-family:'Fraunces', serif;}
-  .popup-jump{
-    margin-top:6px; font-family:'IBM Plex Mono', monospace; font-size:11.5px;
+  .popup-jump{margin-top:6px; font-family:'IBM Plex Mono', monospace; font-size:11.5px;
     background:var(--paper-2); border:1px solid var(--line); color:var(--teal-deep);
-    padding:5px 9px; border-radius:6px; cursor:pointer;
-  }
+    padding:5px 9px; border-radius:6px; cursor:pointer;}
 
-  footer{
-    padding:30px 0 50px; color:var(--sage); font-size:13px;
-  }
+  footer{padding:30px 0 50px; color:var(--sage); font-size:13px;}
   footer .wrap p{margin:0 0 8px;}
-  footer a{color:var(--teal-deep);}
 
-  @media (min-width:600px){
-    .summary-text h3{font-size:18px;}
-  }
+  @media (min-width:600px){ .summary-text h3{font-size:18px;} }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
 </style>
 </head>
 <body>
@@ -261,7 +148,7 @@
   <div class="wrap">
     <span class="eyebrow">Lago Maggiore, lombard shore</span>
     <h1>Shores &amp; Slopes</h1>
-    <p class="lede">24 nature-first days out for a family of three with a one-year-old — walks, wildlife, water and the odd castle, all reachable from Ispra by car. Every entry has a duration, a rough cost, drive time, and a place to eat. Tap the star to save your favourites — it stays saved on this device.</p>
+    <p class="lede">38 nature-first days out for a family of three with a one-year-old — swims, walks, waterfalls, mountains and islands, all reachable from Ispra by car. Filter by category, star what you fancy, and check the map at the bottom.</p>
     <span class="base-chip">📍 Base: Ispra, Lago Maggiore</span>
   </div>
 </header>
@@ -269,9 +156,9 @@
 <div class="wrap">
   <div class="callout">
     <h2>Eating out with two gluten-free adults (one also dairy-free)</h2>
-    <p><strong>Dan</strong> is gluten intolerant. <strong>Molly</strong> is gluten and lactose intolerant. Standard Italian lager (Peroni, Moretti) contains barley malt — for Dan's cold beer, look for a labelled <em>birra senza glutine</em> (Daura Damm is widely stocked in bars and supermarkets here). Red wine is naturally gluten-free, and this stretch of Piedmont/Lombardy has good Nebbiolo and Ghemme/Boca reds to try.</p>
-    <p>Gelato is your safest treat almost everywhere — plain fruit <em>sorbetto</em> is naturally both gluten- and dairy-free, but always ask about shared scoops and wafer/cone contamination. For sit-down meals, check for the AIC (Associazione Italiana Celiachia) "spiga sbarrata" sticker or search the AIC "Alimentazione Fuori Casa" list before you go — coverage is patchier here than Lake Garda or Como, so it's worth calling ahead. Grilled meat or lake fish with salad and no sauce is usually a safe fallback.</p>
-    <p>Picnics are the easiest safety net and are suggested throughout: Esselunga, Coop and Iperal supermarkets (Sesto Calende, Angera, Gavirate) stock certified gluten-free bread and pasta and lactose-free dairy — look for the crossed-wheat-ear symbol and "senza lattosio" label.</p>
+    <p><strong>Dan</strong> is gluten intolerant. <strong>Molly</strong> is gluten and lactose intolerant. Standard Italian lager (Peroni, Moretti) contains barley malt — for Dan's cold beer, look for a labelled <em>birra senza glutine</em> (Daura Damm is widely stocked here). Red wine is naturally gluten-free, and this corner of Piedmont has good Nebbiolo, Ghemme and Boca reds worth trying.</p>
+    <p>Gelato is your safest treat almost everywhere — plain fruit <em>sorbetto</em> is naturally both gluten- and dairy-free, but always ask about shared scoops and wafer contamination. For sit-down meals, look for the AIC (Associazione Italiana Celiachia) crossed-wheat-ear sticker or check the AIC "Alimentazione Fuori Casa" list first — coverage here is patchier than Lake Garda or Como, so call ahead. Grilled meat or lake fish with salad and no sauce is a reliable fallback.</p>
+    <p>Picnics are the easiest safety net and are suggested throughout: Esselunga, Coop and Iperal (Sesto Calende, Angera, Gavirate) stock certified gluten-free bread and pasta and lactose-free dairy. On Swiss days, stock up in Italy first — Coop and Migros label allergens very reliably but cost noticeably more.</p>
     <div class="tag-list">
       <span class="mini-badge">GF beer: Daura Damm</span>
       <span class="mini-badge">GF+DF safe: sorbetto</span>
@@ -279,45 +166,59 @@
       <span class="mini-badge">Backup: supermarket picnic</span>
     </div>
   </div>
+
+  <div class="callout events">
+    <h2>Dated events worth planning around</h2>
+    <ul>
+      <li><strong>Fuochi d'Artificio Musicali</strong> — musical fireworks over Arona and Angera, listed in your notes for 3 August. Confirm the date with the local tourist office each year, as it shifts.</li>
+      <li><strong>Festival Lago Maggiore Musica</strong> — a lake-wide music festival across multiple towns through the summer; check the programme for outdoor daytime concerts that suit a toddler.</li>
+      <li><strong>Cascate del Serio openings</strong> — the waterfall only runs on five fixed dates (see no. 38).</li>
+    </ul>
+  </div>
 </div>
 
 <div class="filter-bar">
+  <div class="wrap">
+    <label for="categorySelect" class="visually-hidden" style="position:absolute;left:-9999px;">Filter by category</label>
+    <select id="categorySelect">
+      <option value="all">All categories — 38 days out</option>
+      <option value="short">Short outings — under 2 hrs</option>
+      <option value="swims">Swims &amp; water</option>
+      <option value="trails">Woodland &amp; hill walks</option>
+      <option value="mountains">Mountains &amp; big views</option>
+      <option value="waterfalls">Waterfalls &amp; gorges</option>
+      <option value="islands">Islands &amp; boat trips</option>
+      <option value="gardens">Gardens, castles &amp; wildlife</option>
+    </select>
+  </div>
   <div class="filter-scroll" id="filterBar">
-    <button class="chip" data-filter="all" aria-pressed="true">All 24</button>
+    <button class="chip" data-filter="all" aria-pressed="true">Any distance</button>
     <button class="chip star-chip" data-filter="starred" aria-pressed="false">⭐ Starred</button>
     <button class="chip" data-filter="under30" aria-pressed="false">🚗 Under 30 min</button>
-    <button class="chip" data-filter="wildlife" aria-pressed="false">🦩 Wildlife &amp; wetlands</button>
-    <button class="chip" data-filter="hike" aria-pressed="false">🥾 Woodland &amp; hill walks</button>
-    <button class="chip" data-filter="water" aria-pressed="false">🚤 Water &amp; islands</button>
-    <button class="chip" data-filter="garden" aria-pressed="false">🏰 Gardens, castles &amp; villas</button>
-    <button class="chip" data-filter="beach" aria-pressed="false">🏖️ Beach &amp; paddling</button>
-    <button class="chip" data-filter="alpine" aria-pressed="false">🚡 Alpine &amp; cable car</button>
   </div>
 </div>
 
 <main class="wrap">
-  <p class="section-title">24 days out, numbered for reference — tap any card to open it, tap the star to save it</p>
+  <p class="section-title" id="resultCount">Showing all 38 — tap a card to open it, tap the star to save it</p>
   <ol class="day-list" id="dayList">
 
-    <!-- 1 -->
-    <li class="day" data-id="1" data-cat="beach wildlife" data-drive="0">
+    <li class="day" data-id="1" data-group="swims" data-drive="0">
       <details class="card">
         <summary><span class="num">01</span><span class="icon">🏖️</span><div class="summary-text"><h3>Ispra Lakefront &amp; Lido</h3>
           <div class="badges"><span class="badge">🕒 1.5–3 hrs</span><span class="badge">💶 Free–€5</span><span class="badge">🚗 0 min</span></div>
-        </div><button class="star-btn" data-star="1" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="1" aria-pressed="false" aria-label="Save Ispra Lakefront and Lido">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>Right on your doorstep — a flat lakeside path, a shingle beach shallow enough for paddling with a one-year-old, ducks and swans close in, and a playground nearby. A gentle first or last day to settle in.</p>
+          <p>Right on your doorstep — a flat lakeside path, a shingle beach shallow enough for paddling with a one-year-old, ducks and swans close in, and a playground nearby. This covers what your notes list separately as Lido Ispra, Spiaggia Ispra, Spiaggia libera and the Lungolago Via Fornaci walk: they're all stretches of the same shoreline, so treat it as one flexible day.</p>
           <div class="eating"><strong>Eat:</strong> Picnic on the grass with GF/DF supplies from the local Coop, or a sorbetto from the lakefront gelateria (confirm it hasn't touched a wafer).</div>
         </div>
       </details>
     </li>
 
-    <!-- 2 -->
-    <li class="day" data-id="2" data-cat="wildlife" data-drive="10">
+    <li class="day" data-id="2" data-group="short" data-drive="10">
       <details class="card">
         <summary><span class="num">02</span><span class="icon">🦆</span><div class="summary-text"><h3>Palude Bruschera wetland walk</h3>
           <div class="badges"><span class="badge">🕒 1–1.5 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 10 min</span></div>
-        </div><button class="star-btn" data-star="2" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="2" aria-pressed="false" aria-label="Save Palude Bruschera wetland walk">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A flat, shaded boardwalk trail through reedbeds and marsh woodland between Angera and Sesto Calende. Herons, dragonflies and frogs, buggy-friendly and usually very quiet.</p>
           <div class="eating"><strong>Eat:</strong> No café on site — pack a picnic and use the tables near the car park, or push on to Angera for lunch afterwards.</div>
@@ -325,77 +226,71 @@
       </details>
     </li>
 
-    <!-- 3 -->
-    <li class="day" data-id="3" data-cat="hike garden" data-drive="12">
+    <li class="day" data-id="3" data-group="short" data-drive="12">
       <details class="card">
         <summary><span class="num">03</span><span class="icon">⛪</span><div class="summary-text"><h3>Santa Caterina del Sasso</h3>
-          <div class="badges"><span class="badge">🕒 1.5–2 hrs</span><span class="badge">💶 Free (donation)</span><span class="badge">🚗 12 min</span></div>
-        </div><button class="star-btn" data-star="3" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+          <div class="badges"><span class="badge">🕒 1.5–2 hrs</span><span class="badge">💶 Free entry; lift ~€1</span><span class="badge">🚗 12 min</span></div>
+        </div><button class="star-btn" data-star="3" aria-pressed="false" aria-label="Save Santa Caterina del Sasso">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>A cliffside hermitage reached by a short woodland path, or a tiny funicular if the buggy is loaded up. Swifts and lizards on the sun-warmed rock, and a calm cloister for a slow carrier stroll.</p>
+          <p>A cliffside hermitage reached by a short woodland path and a flight of steps, or a small lift from the car park if the buggy is loaded up. Swifts and lizards on the sun-warmed rock, and a calm cloister for a slow carrier stroll.</p>
           <div class="eating"><strong>Eat:</strong> Small bar at the top for coffee and gelato, or a picnic on the grass overlooking the lake. Check gelato flavours for wafer contamination.</div>
         </div>
       </details>
     </li>
 
-    <!-- 4 -->
-    <li class="day" data-id="4" data-cat="garden wildlife" data-drive="15">
+    <li class="day" data-id="4" data-group="gardens" data-drive="15">
       <details class="card">
-        <summary><span class="num">04</span><span class="icon">🏰</span><div class="summary-text"><h3>Rocca di Angera — castle, gardens &amp; falconry</h3>
-          <div class="badges"><span class="badge">🕒 2–3 hrs</span><span class="badge">💶 ~€14pp, u6 free</span><span class="badge">🚗 15 min</span></div>
-        </div><button class="star-btn" data-star="4" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        <summary><span class="num">04</span><span class="icon">🏰</span><div class="summary-text"><h3>Rocca di Angera — castle &amp; medieval garden</h3>
+          <div class="badges"><span class="badge">🕒 2–3 hrs</span><span class="badge">💶 ~€14pp, under-6s free</span><span class="badge">🚗 15 min</span></div>
+        </div><button class="star-btn" data-star="4" aria-pressed="false" aria-label="Save Rocca di Angera — castle and medieval garden">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>A medieval fortress on a rocky spur, with a real recreated medieval garden to toddle around and (seasonal) birds-of-prey flying displays — genuinely exciting wildlife for a one-year-old. Prices are approximate — check Terre Borromeo's site before you go.</p>
+          <p>A medieval fortress on a rocky spur, with a recreated medieval garden to toddle around and one of Europe's largest doll and toy museums inside. Note there are stairs to reach some towers and halls, so bring the carrier as well as the buggy. Your notes call this Angera hills &amp; Rocca Borromea — same place.</p>
           <div class="eating"><strong>Eat:</strong> Lakefront cafés in Angera's old town after your visit — ask for grilled fish or meat with salad as a naturally gluten-free option.</div>
         </div>
       </details>
     </li>
 
-    <!-- 5 -->
-    <li class="day" data-id="5" data-cat="beach" data-drive="15">
+    <li class="day" data-id="5" data-group="swims" data-drive="15">
       <details class="card">
         <summary><span class="num">05</span><span class="icon">🩴</span><div class="summary-text"><h3>Angera Lido &amp; promenade</h3>
           <div class="badges"><span class="badge">🕒 1.5–2.5 hrs</span><span class="badge">💶 Free–€5</span><span class="badge">🚗 15 min</span></div>
-        </div><button class="star-btn" data-star="5" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="5" aria-pressed="false" aria-label="Save Angera Lido and promenade">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>A sandy-ish lido, shallow paddling water and a palm-lined promenade lined with gelaterie and a play area. An easy half-day that doubles up nicely with the Rocca.</p>
+          <p>A sandy-ish lido, shallow paddling water and a palm-lined promenade with gelaterie and a play area. An easy half-day that doubles up nicely with the Rocca.</p>
           <div class="eating"><strong>Eat:</strong> Gelato on the front (ask for a dairy-free sorbetto for Molly), then picnic or a light lunch on the beach.</div>
         </div>
       </details>
     </li>
 
-    <!-- 6 -->
-    <li class="day" data-id="6" data-cat="wildlife hike" data-drive="15">
+    <li class="day" data-id="6" data-group="swims" data-drive="15">
       <details class="card">
         <summary><span class="num">06</span><span class="icon">🌊</span><div class="summary-text"><h3>Parco Ticino — Golasecca river beach</h3>
           <div class="badges"><span class="badge">🕒 1.5–2 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 15 min</span></div>
-        </div><button class="star-btn" data-star="6" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="6" aria-pressed="false" aria-label="Save Parco Ticino — Golasecca river beach">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>A flat riverside path along the Ticino with pebble river "beaches", herons and kingfishers, shaded by poplar woods — an easy pram walk with water to paddle in.</p>
+          <p>A flat riverside path along the Ticino with pebble river beaches, herons and kingfishers, shaded by poplar woods — an easy pram walk with water to paddle in.</p>
           <div class="eating"><strong>Eat:</strong> Picnic on the riverbank; the village bar nearby does coffee and simple snacks.</div>
         </div>
       </details>
     </li>
 
-    <!-- 7 -->
-    <li class="day" data-id="7" data-cat="hike" data-drive="10">
+    <li class="day" data-id="7" data-group="short" data-drive="10">
       <details class="card">
-        <summary><span class="num">07</span><span class="icon">🌉</span><div class="summary-text"><h3>Sesto Calende — river promenade &amp; iron bridge</h3>
+        <summary><span class="num">07</span><span class="icon">🌉</span><div class="summary-text"><h3>Sesto Calende — river promenade</h3>
           <div class="badges"><span class="badge">🕒 1–1.5 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 10 min</span></div>
-        </div><button class="star-btn" data-star="7" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="7" aria-pressed="false" aria-label="Save Sesto Calende — river promenade">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>An easy flat walk where the Ticino leaves the lake — rowers, waterbirds, and a historic iron bridge to admire at the end. Good for a short morning before nap time.</p>
+          <p>An easy flat walk where the Ticino leaves the lake — rowers, waterbirds, and a historic iron bridge at the end. Good for a short morning before nap time.</p>
           <div class="eating"><strong>Eat:</strong> Several lakefront bars and gelaterie in town, or picnic tables in the riverside park.</div>
         </div>
       </details>
     </li>
 
-    <!-- 8 -->
-    <li class="day" data-id="8" data-cat="beach" data-drive="10">
+    <li class="day" data-id="8" data-group="short" data-drive="10">
       <details class="card">
         <summary><span class="num">08</span><span class="icon">⛵</span><div class="summary-text"><h3>Ranco lakefront &amp; harbour</h3>
           <div class="badges"><span class="badge">🕒 1–1.5 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 10 min</span></div>
-        </div><button class="star-btn" data-star="8" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="8" aria-pressed="false" aria-label="Save Ranco lakefront and harbour">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A quiet, very short flat promenade around a tiny harbour — good for a slow stroll and pram nap, plus a small pebble shore for paddling.</p>
           <div class="eating"><strong>Eat:</strong> A lakefront restaurant terrace for Dan's aperitivo (call ahead about GF beer and menu options), or a simple picnic by the water.</div>
@@ -403,12 +298,11 @@
       </details>
     </li>
 
-    <!-- 9 -->
-    <li class="day" data-id="9" data-cat="hike wildlife" data-drive="30">
+    <li class="day" data-id="9" data-group="trails" data-drive="30">
       <details class="card">
         <summary><span class="num">09</span><span class="icon">🌲</span><div class="summary-text"><h3>Parco Campo dei Fiori — forest &amp; observatory</h3>
-          <div class="badges"><span class="badge">🕒 2–3 hrs</span><span class="badge">💶 Free, obs. ~€5</span><span class="badge">🚗 30 min</span></div>
-        </div><button class="star-btn" data-star="9" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+          <div class="badges"><span class="badge">🕒 2–3 hrs</span><span class="badge">💶 Free; observatory ~€5</span><span class="badge">🚗 30 min</span></div>
+        </div><button class="star-btn" data-star="9" aria-pressed="false" aria-label="Save Parco Campo dei Fiori — forest and observatory">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>Shaded beech and chestnut forest trails around Prima Cappella — red squirrels and woodpeckers are likely, plus a historic astronomical observatory if anyone wants a longer stop.</p>
           <div class="eating"><strong>Eat:</strong> Picnic in the forest clearings, or a mountain rifugio nearby for coffee and simple dishes.</div>
@@ -416,12 +310,11 @@
       </details>
     </li>
 
-    <!-- 10 -->
-    <li class="day" data-id="10" data-cat="hike garden" data-drive="30">
+    <li class="day" data-id="10" data-group="trails" data-drive="30">
       <details class="card">
         <summary><span class="num">10</span><span class="icon">🕯️</span><div class="summary-text"><h3>Sacro Monte di Varese</h3>
-          <div class="badges"><span class="badge">🕒 2–2.5 hrs</span><span class="badge">💶 Free, funic. ~€5</span><span class="badge">🚗 30 min</span></div>
-        </div><button class="star-btn" data-star="10" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+          <div class="badges"><span class="badge">🕒 2–2.5 hrs</span><span class="badge">💶 Free; funicular ~€5</span><span class="badge">🚗 30 min</span></div>
+        </div><button class="star-btn" data-star="10" aria-pressed="false" aria-label="Save Sacro Monte di Varese">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A UNESCO cobbled pilgrim path climbing past 14 frescoed chapels through woodland to a hilltop village. Take the funicular up with the buggy and walk down, or the other way round.</p>
           <div class="eating"><strong>Eat:</strong> Village bars and restaurants at the top serve local dishes — ask for polenta with a GF-safe topping, and check for GF beer.</div>
@@ -429,25 +322,23 @@
       </details>
     </li>
 
-    <!-- 11 -->
-    <li class="day" data-id="11" data-cat="alpine hike" data-drive="50">
+    <li class="day" data-id="11" data-group="mountains" data-drive="50">
       <details class="card">
-        <summary><span class="num">11</span><span class="icon">🚡</span><div class="summary-text"><h3>Monte Mottarone summit</h3>
-          <div class="badges"><span class="badge">🕒 3–4 hrs</span><span class="badge">💶 ~€30–35pp cable car</span><span class="badge">🚗 50 min</span></div>
-        </div><button class="star-btn" data-star="11" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        <summary><span class="num">11</span><span class="icon">🏔️</span><div class="summary-text"><h3>Monte Mottarone summit (drive up)</h3>
+          <div class="badges"><span class="badge">🕒 3–4 hrs</span><span class="badge">💶 ~€5–8 toll road per car</span><span class="badge">🚗 50 min</span></div>
+        </div><button class="star-btn" data-star="11" aria-pressed="false" aria-label="Save Monte Mottarone summit (drive up)">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>Panoramic alpine meadows at 1,491m with Alps and lake views together. Gentle flat paths for toddlers to run on, plus playgrounds and a toboggan run for anyone older. Prices vary — check current cable car fares before you go.</p>
+          <p>Panoramic alpine meadows at 1,491m with the Alps and lake in one view, gentle flat paths for toddlers to run on, and the Alpyland alpine coaster at the top. <strong>Important:</strong> the Stresa–Alpino–Mottarone cable car has been closed since the May 2021 accident and, while reconstruction has been funded, it had not reopened as of mid-2026 — so plan to drive up the private toll road from Stresa or Armeno rather than ride up. Check locally before you set off.</p>
           <div class="eating"><strong>Eat:</strong> Mountain-top bar/restaurant terrace, or a picnic on the meadow on a clear day.</div>
         </div>
       </details>
     </li>
 
-    <!-- 12 -->
-    <li class="day" data-id="12" data-cat="wildlife garden" data-drive="50">
+    <li class="day" data-id="12" data-group="gardens" data-drive="50">
       <details class="card">
         <summary><span class="num">12</span><span class="icon">🦚</span><div class="summary-text"><h3>Villa Pallavicino Zoo-Park, Stresa</h3>
           <div class="badges"><span class="badge">🕒 2–3 hrs</span><span class="badge">💶 ~€13 adult</span><span class="badge">🚗 50 min</span></div>
-        </div><button class="star-btn" data-star="12" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="12" aria-pressed="false" aria-label="Save Villa Pallavicino Zoo-Park, Stresa">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A gentle parkland zoo — deer, llamas, flamingos and peacocks roam freely among gardens and playgrounds. Excellent for a one-year-old who wants animals up close without a long hike.</p>
           <div class="eating"><strong>Eat:</strong> Picnic area inside the park, or head into Stresa for lunch afterwards.</div>
@@ -455,25 +346,23 @@
       </details>
     </li>
 
-    <!-- 13 -->
-    <li class="day" data-id="13" data-cat="water garden" data-drive="45">
+    <li class="day" data-id="13" data-group="islands" data-drive="45">
       <details class="card">
         <summary><span class="num">13</span><span class="icon">🚤</span><div class="summary-text"><h3>Isole Borromee — Isola Bella &amp; Isola Madre</h3>
-          <div class="badges"><span class="badge">🕒 Full day</span><span class="badge">💶 ~€30 adult combined</span><span class="badge">🚗 45 min + boat</span></div>
-        </div><button class="star-btn" data-star="13" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+          <div class="badges"><span class="badge">🕒 Full day</span><span class="badge">💶 ~€30 adult combined + boat</span><span class="badge">🚗 45 min + boat</span></div>
+        </div><button class="star-btn" data-star="13" aria-pressed="false" aria-label="Save Isole Borromee — Isola Bella and Isola Madre">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>Boat-hop between two islands with baroque terraced gardens, free-roaming white peacocks on Isola Madre and grottoes on Isola Bella. Magical with a toddler, though bring the carrier — there's gravel and steps. Prices are approximate; combined tickets and family rates are worth checking online first.</p>
+          <p>Boat-hop between two islands with baroque terraced gardens, free-roaming white peacocks on Isola Madre and grottoes on Isola Bella. Bring the carrier — there's gravel and steps. Combined tickets and family rates are worth checking online first.</p>
           <div class="eating"><strong>Eat:</strong> Picnics aren't allowed in the villa gardens — eat before or after at the Stresa jetty restaurants, and ask specifically about gluten-free and dairy-free options.</div>
         </div>
       </details>
     </li>
 
-    <!-- 14 -->
-    <li class="day" data-id="14" data-cat="water" data-drive="45">
+    <li class="day" data-id="14" data-group="islands" data-drive="45">
       <details class="card">
         <summary><span class="num">14</span><span class="icon">🎣</span><div class="summary-text"><h3>Isola dei Pescatori</h3>
           <div class="badges"><span class="badge">🕒 1.5–2 hrs</span><span class="badge">💶 ~€10pp boat</span><span class="badge">🚗 45 min + boat</span></div>
-        </div><button class="star-btn" data-star="14" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="14" aria-pressed="false" aria-label="Save Isola dei Pescatori">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A tiny, car-free fishing village island — one cobbled lane, cats, fishing boats and lake views on every side. Very manageable with a buggy, and a nice low-key contrast to the grander islands.</p>
           <div class="eating"><strong>Eat:</strong> Lakefront restaurants specialise in fried lake fish — ask for a plain grilled option and confirm the fryer isn't shared with breaded items.</div>
@@ -481,25 +370,23 @@
       </details>
     </li>
 
-    <!-- 15 -->
-    <li class="day" data-id="15" data-cat="garden wildlife" data-drive="50">
+    <li class="day" data-id="15" data-group="gardens" data-drive="50">
       <details class="card">
         <summary><span class="num">15</span><span class="icon">🌷</span><div class="summary-text"><h3>Villa Taranto Botanical Gardens</h3>
-          <div class="badges"><span class="badge">🕒 2–3 hrs</span><span class="badge">💶 ~€14 adult, u6 free</span><span class="badge">🚗 50 min</span></div>
-        </div><button class="star-btn" data-star="15" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+          <div class="badges"><span class="badge">🕒 2–3 hrs</span><span class="badge">💶 ~€14 adult, under-6s free</span><span class="badge">🚗 50 min</span></div>
+        </div><button class="star-btn" data-star="15" aria-pressed="false" aria-label="Save Villa Taranto Botanical Gardens">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>Sixteen hectares of botanical gardens, lily ponds, terraces and fountains, with wide gravel paths that are kind to a pram. Ducks and terrapins in the ponds keep a toddler entertained.</p>
-          <div class="eating"><strong>Eat:</strong> Café on site, or picnic on the lawns near the entrance if permitted; otherwise Verbania's lakefront afterwards.</div>
+          <div class="eating"><strong>Eat:</strong> Café on site, or Verbania's lakefront afterwards.</div>
         </div>
       </details>
     </li>
 
-    <!-- 16 -->
-    <li class="day" data-id="16" data-cat="wildlife" data-drive="55">
+    <li class="day" data-id="16" data-group="short" data-drive="55">
       <details class="card">
         <summary><span class="num">16</span><span class="icon">🦢</span><div class="summary-text"><h3>Riserva Naturale di Fondotoce</h3>
           <div class="badges"><span class="badge">🕒 1.5–2 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 55 min</span></div>
-        </div><button class="star-btn" data-star="16" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="16" aria-pressed="false" aria-label="Save Riserva Naturale di Fondotoce">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A wetland reserve where the Toce river meets the lake — boardwalks over reeds and lagoons, herons, great crested grebes and dragonflies. Flat, shaded in parts, and usually peaceful.</p>
           <div class="eating"><strong>Eat:</strong> Picnic tables at the reserve; there's no café on site, so bring your own GF/DF supplies.</div>
@@ -507,12 +394,11 @@
       </details>
     </li>
 
-    <!-- 17 -->
-    <li class="day" data-id="17" data-cat="hike garden" data-drive="55">
+    <li class="day" data-id="17" data-group="trails" data-drive="55">
       <details class="card">
         <summary><span class="num">17</span><span class="icon">🌳</span><div class="summary-text"><h3>Sacro Monte di Ghiffa</h3>
           <div class="badges"><span class="badge">🕒 2 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 55 min</span></div>
-        </div><button class="star-btn" data-star="17" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="17" aria-pressed="false" aria-label="Save Sacro Monte di Ghiffa">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A quieter, less-crowded UNESCO sacred mountain than Varese's — a short forest walk between three chapels with lake glimpses through the trees. Good for a calmer pace.</p>
           <div class="eating"><strong>Eat:</strong> Picnic in the woods, or the village bar in Ghiffa on the way back down.</div>
@@ -520,25 +406,23 @@
       </details>
     </li>
 
-    <!-- 18 -->
-    <li class="day" data-id="18" data-cat="garden hike" data-drive="30">
+    <li class="day" data-id="18" data-group="gardens" data-drive="30">
       <details class="card">
         <summary><span class="num">18</span><span class="icon">🗿</span><div class="summary-text"><h3>Rocca di Arona &amp; the San Carlone statue</h3>
           <div class="badges"><span class="badge">🕒 2 hrs</span><span class="badge">💶 ~€6 adult (statue)</span><span class="badge">🚗 30 min</span></div>
-        </div><button class="star-btn" data-star="18" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="18" aria-pressed="false" aria-label="Save Rocca di Arona and the San Carlone statue">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>Climb inside a 35m giant 17th-century copper statue for lake views through peepholes in the head (steep ladders — older members only), while the park below has lawns and easy buggy paths with lake views.</p>
+          <p>Climb inside a 35m copper statue for lake views through peepholes in the head (steep ladders — adults only, and not with a baby in a carrier), while the park below has lawns and easy buggy paths with lake views.</p>
           <div class="eating"><strong>Eat:</strong> Arona's lakefront has plenty of bars and gelaterie; or picnic in the Rocca park gardens.</div>
         </div>
       </details>
     </li>
 
-    <!-- 19 -->
-    <li class="day" data-id="19" data-cat="beach" data-drive="30">
+    <li class="day" data-id="19" data-group="swims" data-drive="30">
       <details class="card">
         <summary><span class="num">19</span><span class="icon">🏖️</span><div class="summary-text"><h3>Arona lakefront park &amp; Lido</h3>
           <div class="badges"><span class="badge">🕒 1.5–2.5 hrs</span><span class="badge">💶 Free–€6</span><span class="badge">🚗 30 min</span></div>
-        </div><button class="star-btn" data-star="19" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="19" aria-pressed="false" aria-label="Save Arona lakefront park and Lido">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A long flat lakefront promenade and small beach, good for paddling, plus a play park. Easy and sociable, with lots of other families around.</p>
           <div class="eating"><strong>Eat:</strong> Aperitivo bars along the front for Dan's cold beer or a glass of red with a lake view; picnic on the lawns.</div>
@@ -546,253 +430,406 @@
       </details>
     </li>
 
-    <!-- 20 -->
-    <li class="day" data-id="20" data-cat="beach wildlife" data-drive="40">
+    <li class="day" data-id="20" data-group="swims" data-drive="40">
       <details class="card">
         <summary><span class="num">20</span><span class="icon">🌅</span><div class="summary-text"><h3>Luino lakefront &amp; Boschetto park</h3>
           <div class="badges"><span class="badge">🕒 2 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 40 min</span></div>
-        </div><button class="star-btn" data-star="20" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="20" aria-pressed="false" aria-label="Save Luino lakefront and Boschetto park">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A quieter east-shore town with a shaded lakeside park, a pebble beach, and swans and geese to watch. Time it with the Wednesday market if you fancy a browse.</p>
-          <div class="eating"><strong>Eat:</strong> Lakefront restaurants — ask about GF pizza (increasingly common), which is naturally dairy-free if ordered with a tomato base and no cheese for Molly.</div>
+          <div class="eating"><strong>Eat:</strong> Lakefront restaurants — ask about GF pizza (increasingly common), which works dairy-free for Molly with a tomato base and no cheese.</div>
         </div>
       </details>
     </li>
 
-    <!-- 21 -->
-    <li class="day" data-id="21" data-cat="alpine hike" data-drive="65">
+    <li class="day" data-id="21" data-group="mountains" data-drive="65">
       <details class="card">
-        <summary><span class="num">21</span><span class="icon">🏔️</span><div class="summary-text"><h3>Cardada–Cimetta, above Locarno (CH)</h3>
+        <summary><span class="num">21</span><span class="icon">🚡</span><div class="summary-text"><h3>Cardada–Cimetta, above Locarno (CH)</h3>
           <div class="badges"><span class="badge">🕒 3–4 hrs</span><span class="badge">💶 ~CHF 35pp cable car</span><span class="badge">🚗 65 min + passport</span></div>
-        </div><button class="star-btn" data-star="21" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="21" aria-pressed="false" aria-label="Save Cardada–Cimetta, above Locarno (CH)">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>A funicular then cable car up to nearly 1,700m for huge Alpine and lake panoramas, an easy adventure trail with rope bridges suitable for supervised toddlers, and a big grassy plateau to run on. Switzerland is outside the EU — bring passports/ID and some Swiss francs or a card.</p>
+          <p>A funicular then cable car up to nearly 1,700m for huge Alpine and lake panoramas, an easy adventure trail with rope bridges, and a big grassy plateau to run on. Switzerland is outside the EU — bring passports/ID and a card that works in CHF.</p>
           <div class="eating"><strong>Eat:</strong> Mountain restaurant at Cardada, or a picnic on the plateau in good weather.</div>
         </div>
       </details>
     </li>
 
-    <!-- 22 -->
-    <li class="day" data-id="22" data-cat="water garden" data-drive="70">
+    <li class="day" data-id="22" data-group="islands" data-drive="70">
       <details class="card">
         <summary><span class="num">22</span><span class="icon">🌴</span><div class="summary-text"><h3>Isole di Brissago (CH)</h3>
           <div class="badges"><span class="badge">🕒 3 hrs</span><span class="badge">💶 ~CHF 40pp combined</span><span class="badge">🚗 70 min + boat</span></div>
-        </div><button class="star-btn" data-star="22" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="22" aria-pressed="false" aria-label="Save Isole di Brissago (CH)">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
           <p>A subtropical botanical island garden reached by a short boat trip — palm groves, exotic plants, gentle paths and a lovely picnic lawn looking back at the Alps.</p>
-          <div class="eating"><strong>Eat:</strong> Café on the island, or Ascona's lakefront on the way back — Switzerland has very reliable GF labelling in supermarkets and cafés as a backup.</div>
+          <div class="eating"><strong>Eat:</strong> Café on the island, or Ascona's lakefront on the way back — Switzerland has very reliable GF labelling as a backup.</div>
         </div>
       </details>
     </li>
 
-    <!-- 23 -->
-    <li class="day" data-id="23" data-cat="water wildlife" data-drive="10">
+    <li class="day" data-id="23" data-group="swims" data-drive="10">
       <details class="card">
         <summary><span class="num">23</span><span class="icon">🛶</span><div class="summary-text"><h3>Kayak, SUP or pedalo hire — Ranco/Ispra</h3>
           <div class="badges"><span class="badge">🕒 1–2 hrs</span><span class="badge">💶 ~€15–25/hr</span><span class="badge">🚗 0–10 min</span></div>
-        </div><button class="star-btn" data-star="23" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="23" aria-pressed="false" aria-label="Save Kayak, SUP or pedalo hire — Ranco/Ispra">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>Paddle along the shallow, reedy shoreline where herons and grebes fish. Dan and Molly can take turns while the other has beach time with the baby — check age-appropriate options, as little ones usually stay ashore rather than in a kayak.</p>
+          <p>Paddle along the shallow, reedy shoreline where herons and grebes fish. Dan and Molly can take turns while the other has beach time with the baby — little ones stay ashore rather than in a kayak.</p>
           <div class="eating"><strong>Eat:</strong> Picnic on the beach before or after paddling.</div>
         </div>
       </details>
     </li>
 
-    <!-- 24 -->
-    <li class="day" data-id="24" data-cat="water wildlife" data-drive="15">
+    <li class="day" data-id="24" data-group="islands" data-drive="15">
       <details class="card">
         <summary><span class="num">24</span><span class="icon">🚢</span><div class="summary-text"><h3>Full-day ferry-hopping (Navigazione Laghi)</h3>
           <div class="badges"><span class="badge">🕒 Full day</span><span class="badge">💶 ~€25–30 day pass</span><span class="badge">🚗 15 min to jetty</span></div>
-        </div><button class="star-btn" data-star="24" aria-pressed="false" aria-label="Save this activity">☆</button><span class="chevron">›</span></summary>
+        </div><button class="star-btn" data-star="24" aria-pressed="false" aria-label="Save Full-day ferry-hopping (Navigazione Laghi)">☆</button><span class="chevron">›</span></summary>
         <div class="card-body">
-          <p>Hop on and off the public lake boats between villages and islands — a huge novelty for a one-year-old (engines, gulls, swans following the boat), no driving stress, and easy to bail out early if naps are needed.</p>
+          <p>Hop on and off the public lake boats between villages and islands — a huge novelty for a one-year-old, no driving stress, and easy to bail out early if naps are needed.</p>
           <div class="eating"><strong>Eat:</strong> The on-board snack bar is limited — bring a GF/DF picnic, and disembark at Stresa or Verbania for a proper lunch.</div>
         </div>
       </details>
     </li>
 
+    <li class="day" data-id="25" data-group="short" data-drive="5">
+      <details class="card">
+        <summary><span class="num">25</span><span class="icon">🌿</span><div class="summary-text"><h3>Parco del Golfo della Quassa</h3>
+          <div class="badges"><span class="badge">🕒 1.5–2 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 5 min</span></div>
+        </div><button class="star-btn" data-star="25" aria-pressed="false" aria-label="Save Parco del Golfo della Quassa">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes.</span> Woodland trails, lakeside views and picnic spots just north of Ispra — close enough to do on a whim, shaded for hot afternoons, and gentle enough for a pram on the main paths.</p>
+          <div class="eating"><strong>Eat:</strong> This is the pick of the local picnic spots — bring supplies from Ispra and eat with a lake view.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="26" data-group="trails" data-drive="0">
+      <details class="card">
+        <summary><span class="num">26</span><span class="icon">🥾</span><div class="summary-text"><h3>Lungolago Ranco–Ispra Trail</h3>
+          <div class="badges"><span class="badge">🕒 ~3 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 0 min</span></div>
+        </div><button class="star-btn" data-star="26" aria-pressed="false" aria-label="Save Lungolago Ranco–Ispra Trail">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes.</span> A moderate 12km round-trip hike along the Gulf of Quassa with lake and hill views. The longest walk on this list — good if you're confident carrying the baby for a stretch, and you can turn back at any point since it's an out-and-back.</p>
+          <div class="eating"><strong>Eat:</strong> No reliable food en route — carry a full GF/DF picnic and plenty of water, and reward yourselves in Ranco or Ispra afterwards.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="27" data-group="swims" data-drive="5">
+      <details class="card">
+        <summary><span class="num">27</span><span class="icon">🏊</span><div class="summary-text"><h3>Sport Club 12 Ispra — swimming pool</h3>
+          <div class="badges"><span class="badge">🕒 1.5–2 hrs</span><span class="badge">💶 ~€8–12pp</span><span class="badge">🚗 5 min</span></div>
+        </div><button class="star-btn" data-star="27" aria-pressed="false" aria-label="Save Sport Club 12 Ispra — swimming pool">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes.</span> A public pool a couple of minutes from home. Genuinely useful as a wet-weather backup, on cold days when the lake's too chilly, or when you want controlled shallow water rather than an open shoreline. Check for a toddler/paddling pool and current opening hours before going.</p>
+          <div class="eating"><strong>Eat:</strong> Poolside bar for a drink; better to eat at home either side given GF/DF constraints at pool cafés.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="28" data-group="mountains" data-drive="25">
+      <details class="card">
+        <summary><span class="num">28</span><span class="icon">🚠</span><div class="summary-text"><h3>Laveno-Mombello funicular — Sasso del Ferro</h3>
+          <div class="badges"><span class="badge">🕒 2.5–3 hrs</span><span class="badge">💶 ~€12 return adult; family rates</span><span class="badge">🚗 25 min</span></div>
+        </div><button class="star-btn" data-star="28" aria-pressed="false" aria-label="Save Laveno-Mombello funicular — Sasso del Ferro">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes.</span> Open two-person bucket cabins climb 700m in about 15 minutes to 1,062m, with the whole lake, the Alps and the Po plain laid out below. Easy panoramic walks at the top, plus paragliders launching — reliably fascinating for a small child. <strong>Note:</strong> the open cabins are exposed, so decide whether you'd rather take a closed one with a baby, and skip it on windy days.</p>
+          <div class="eating"><strong>Eat:</strong> Bar and restaurant at the summit station with a view, or picnic on the grass at the top. Laveno's lakefront has gelaterie for the way home.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="29" data-group="waterfalls" data-drive="40">
+      <details class="card">
+        <summary><span class="num">29</span><span class="icon">💦</span><div class="summary-text"><h3>Cascate di Cittiglio — the Three Waterfalls</h3>
+          <div class="badges"><span class="badge">🕒 2–2.5 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 ~40 min</span></div>
+        </div><button class="star-btn" data-star="29" aria-pressed="false" aria-label="Save Cascate di Cittiglio — the Three Waterfalls">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes.</span> Three waterfalls linked by forest trails following a stream, with natural pools where locals swim in summer. The closest proper waterfall walk to Ispra and the best all-rounder of the group. Bring swimwear and water shoes; proper trail shoes for the paths.</p>
+          <div class="eating"><strong>Eat:</strong> Picnic by the pools between the falls, or a bar in Cittiglio village afterwards.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="30" data-group="waterfalls" data-drive="45">
+      <details class="card">
+        <summary><span class="num">30</span><span class="icon">🏞️</span><div class="summary-text"><h3>Cascate di Ferrera — Valganna gorge</h3>
+          <div class="badges"><span class="badge">🕒 2–3 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 ~45 min</span></div>
+        </div><button class="star-btn" data-star="30" aria-pressed="false" aria-label="Save Cascate di Ferrera — Valganna gorge">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes.</span> A marked trail into the Valganna gorge alongside the Margorabbia stream, with a run of cascade viewpoints and long shaded sections. More adventurous underfoot than Cittiglio — best in a carrier rather than a buggy.</p>
+          <div class="eating"><strong>Eat:</strong> Picnic in the gorge; the Valganna road has a couple of roadside bars and trattorie for coffee after.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="31" data-group="waterfalls" data-drive="40">
+      <details class="card">
+        <summary><span class="num">31</span><span class="icon">🌫️</span><div class="summary-text"><h3>Pesegh Waterfall — Brinzio / Valcuvia</h3>
+          <div class="badges"><span class="badge">🕒 1.5–2 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 ~40 min</span></div>
+        </div><button class="star-btn" data-star="31" aria-pressed="false" aria-label="Save Pesegh Waterfall — Brinzio / Valcuvia">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes.</span> A short, rewarding nature walk (roughly 30 minutes to the falls) to a plunge pool on the Valmolina stream, passing historic ruins on the way. Simple enough to do with a baby in a carrier and perfect for cooling down on a hot day.</p>
+          <div class="eating"><strong>Eat:</strong> Picnic at the falls, or eat in Brinzio village — the Valcuvia has some good simple mountain trattorie.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="32" data-group="waterfalls" data-drive="70">
+      <details class="card">
+        <summary><span class="num">32</span><span class="icon">⛰️</span><div class="summary-text"><h3>Cascata La Pissarota — near Stresa</h3>
+          <div class="badges"><span class="badge">🕒 2–3 hrs</span><span class="badge">💶 Free</span><span class="badge">🚗 ~60–75 min</span></div>
+        </div><button class="star-btn" data-star="32" aria-pressed="false" aria-label="Save Cascata La Pissarota — near Stresa">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes.</span> A moderate hike to a waterfall on the lake's western shore, finishing with lake views. Signage is patchy, so download the route to your phone before you go — this one needs a bit more navigation than the others.</p>
+          <div class="eating"><strong>Eat:</strong> Picnic on the trail, then down into Stresa for gelato and an aperitivo on the lakefront.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="33" data-group="swims" data-drive="90">
+      <details class="card">
+        <summary><span class="num">33</span><span class="icon">💎</span><div class="summary-text"><h3>Valle Verzasca (CH) — river pools</h3>
+          <div class="badges"><span class="badge">🕒 Full day</span><span class="badge">💶 Free; parking ~CHF 10–20</span><span class="badge">🚗 ~90 min + passport</span></div>
+        </div><button class="star-btn" data-star="33" aria-pressed="false" aria-label="Save Valle Verzasca (CH) — river pools">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes — your pick for scenery plus swimming.</span> Emerald-clear river pools between smooth white boulders, with the famous arched stone bridge at Lavertezzo. Spectacular, and the shallow edges are lovely with a toddler — but the current is strong and the rocks are slippery, so pick a calm shallow pool well away from the main flow and skip it after heavy rain. Ignore the cliff-jumping.</p>
+          <div class="eating"><strong>Eat:</strong> Picnic on the rocks — it's what everyone does. Stock up in Italy before crossing, as Swiss shops are pricier.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="34" data-group="waterfalls" data-drive="100">
+      <details class="card">
+        <summary><span class="num">34</span><span class="icon">🌊</span><div class="summary-text"><h3>Val Bavona &amp; Foroglio Waterfall (CH)</h3>
+          <div class="badges"><span class="badge">🕒 Full day</span><span class="badge">💶 Free</span><span class="badge">🚗 ~100 min + passport</span></div>
+        </div><button class="star-btn" data-star="34" aria-pressed="false" aria-label="Save Val Bavona and Foroglio Waterfall (CH)">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes — your pick for waterfalls plus alpine drama.</span> A huge cascade tumbling beside the stone hamlet of Foroglio, reached by a short scenic walk from the road. Val Bavona is one of the wildest valleys in Ticino, with almost no electricity in the hamlets and sheer granite walls on both sides.</p>
+          <div class="eating"><strong>Eat:</strong> There's a small grotto restaurant at Foroglio — traditional Ticinese, so call ahead about gluten-free options, or carry a picnic to be safe.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="35" data-group="swims" data-drive="85">
+      <details class="card">
+        <summary><span class="num">35</span><span class="icon">🏕️</span><div class="summary-text"><h3>Val Maggia (CH) — swim &amp; picnic hopping</h3>
+          <div class="badges"><span class="badge">🕒 Full day</span><span class="badge">💶 Free</span><span class="badge">🚗 ~85 min + passport</span></div>
+        </div><button class="star-btn" data-star="35" aria-pressed="false" aria-label="Save Val Maggia (CH) — swim and picnic hopping">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes — your pick for flexible swimming.</span> A long, broad valley with river pools and picnic spots strung all the way along it, so you can pull over wherever suits the baby's mood rather than committing to one destination. The most forgiving of the Swiss valley days.</p>
+          <div class="eating"><strong>Eat:</strong> Roadside picnic spots the whole way up. Maggia village has cafés and a shop for supplies.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="36" data-group="mountains" data-drive="70">
+      <details class="card">
+        <summary><span class="num">36</span><span class="icon">🚂</span><div class="summary-text"><h3>Centovalli railway (CH)</h3>
+          <div class="badges"><span class="badge">🕒 Half–full day</span><span class="badge">💶 ~€30–40pp return</span><span class="badge">🚗 ~70 min + passport</span></div>
+        </div><button class="star-btn" data-star="36" aria-pressed="false" aria-label="Save Centovalli railway (CH)">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes — your pick for calmer, quieter nature.</span> A narrow-gauge railway threading through the 'hundred valleys' on viaducts above chestnut forests and gorges. Ideal with a one-year-old: all the scenery, none of the walking, and you can hop off at a village like Intragna and catch a later train back.</p>
+          <div class="eating"><strong>Eat:</strong> Buy a picnic before boarding, or stop at a village grotto en route. Trains are pram-friendly.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="37" data-group="swims" data-drive="75">
+      <details class="card">
+        <summary><span class="num">37</span><span class="icon">☀️</span><div class="summary-text"><h3>Lake Lugano (CH)</h3>
+          <div class="badges"><span class="badge">🕒 Full day</span><span class="badge">💶 Free–CHF 10 lidos</span><span class="badge">🚗 ~75 min + passport</span></div>
+        </div><button class="star-btn" data-star="37" aria-pressed="false" aria-label="Save Lake Lugano (CH)">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes — your pick for warm water and easy access.</span> Noticeably warmer water than Maggiore and gentler entry, with lidos and lakeside parks around Lugano and Morcote. The easiest Swiss day of the group: no hiking, good facilities, and shade.</p>
+          <div class="eating"><strong>Eat:</strong> Lugano has the widest café choice of any Swiss stop here and reliable allergen labelling — the best bet for a proper sit-down GF/DF lunch.</div>
+        </div>
+      </details>
+    </li>
+
+    <li class="day" data-id="38" data-group="mountains" data-drive="165">
+      <details class="card">
+        <summary><span class="num">38</span><span class="icon">⚡</span><div class="summary-text"><h3>Cascate del Serio — Bergamo Alps</h3>
+          <div class="badges"><span class="badge">🕒 Full day</span><span class="badge">💶 €5 parking</span><span class="badge">🚗 ~2h45</span></div>
+        </div><button class="star-btn" data-star="38" aria-pressed="false" aria-label="Save Cascate del Serio — Bergamo Alps">☆</button><span class="chevron">›</span></summary>
+        <div class="card-body">
+          <p><span class='src'>From your notes, with two corrections.</span> Italy's tallest waterfall at 315m in three leaps — but it only flows when the Barbellino dam gates open, <strong>five scheduled dates a year for about 30 minutes each</strong>. In 2026 those are 13 June, 11 July (a floodlit night opening), 16 August, 13 September and 11 October; check the Valbondione tourist board for future years. It's also a 1.5-hour uphill hike (400m of ascent) each way from the car park, and roughly 2h45 drive from Ispra rather than the 90 minutes in your notes. <strong>Realistically one for a future trip</strong> without a one-year-old — but it's spectacular if the dates line up and one of you is happy to go alone.</p>
+          <div class="eating"><strong>Eat:</strong> No facilities at the viewpoint — carry everything. Rifugio Curò nearby does simple mountain food.</div>
+        </div>
+      </details>
+    </li>
+
   </ol>
-  <p class="empty-state" id="emptyState">No activities match this filter yet — try starring a few first, or pick another filter.</p>
+  <p class="empty-state" id="emptyState">Nothing matches both filters — try starring a few activities first, or widen the category.</p>
 </main>
 
 <section class="map-section wrap">
-  <h2>Map of all 24 stops</h2>
-  <p>Pins are numbered to match the list above — starred activities show in gold. Tap a pin for a quick look, or open it directly in Google Maps for directions.</p>
-  <div id="map" role="img" aria-label="Map of Lago Maggiore showing 24 numbered activity locations around Ispra"></div>
+  <h2>Map of all 38 stops</h2>
+  <p>Pins are numbered to match the list above — starred activities show in gold. Tap a pin for a quick look, or open it in Google Maps for directions.</p>
+  <div id="map" role="img" aria-label="Map showing 38 numbered activity locations around Lago Maggiore"></div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><strong>Notes:</strong> Durations, costs and drive times are approximate and rounded for planning — please verify opening days/times and current family pricing before you set off, especially for paid attractions and Swiss cable cars. Most sites close or reduce hours outside the March–October season.</p>
-    <p>Starring an activity saves it to this browser only, using local storage — it won't sync across devices and will be cleared if you clear your browser's site data.</p>
+    <p><strong>Accuracy notes.</strong> Two things were corrected against your PDF: the <strong>Mottarone cable car is still closed</strong> (since the 2021 accident — you must drive up), and <strong>Cascate del Serio only flows on five scheduled dates a year</strong> and is far further from Ispra than 90 minutes. Cittiglio, Ferrera and Pesegh were also given shorter drive estimates than your notes had.</p>
+    <p>Durations, costs and drive times are approximate and rounded for planning — verify opening days and current family pricing before setting off, particularly for paid attractions and Swiss cable cars. Most sites close or reduce hours outside the March–October season. Numbers 1–24 keep their original numbering; 25–38 are the new entries drawn from your PDF.</p>
+    <p>Starring saves to this browser only via local storage — it will not sync across devices and clears if you clear site data.</p>
     <p>Compiled as a local nature-and-family guide for Lago Maggiore, based in Ispra. Correct as of July 2026.</p>
   </div>
 </footer>
 
 <script>
   const STORAGE_KEY = 'maggiore-starred-activities';
-
-  function loadStarred() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveStarred(ids) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
-    } catch (e) {
-      /* storage unavailable — starring just won't persist */
-    }
-  }
-
+  function loadStarred(){ try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : []; } catch(e){ return []; } }
+  function saveStarred(ids){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch(e){} }
   let starred = new Set(loadStarred());
 
-  function applyStarredState() {
+  const items = document.querySelectorAll('#dayList > li');
+  const chips = document.querySelectorAll('.chip');
+  const categorySelect = document.getElementById('categorySelect');
+  const emptyState = document.getElementById('emptyState');
+  const resultCount = document.getElementById('resultCount');
+
+  function currentChip(){
+    const c = document.querySelector('.chip[aria-pressed="true"]');
+    return c ? c.dataset.filter : 'all';
+  }
+
+  function runFilter(){
+    const chipFilter = currentChip();
+    const cat = categorySelect.value;
+    let visible = 0;
+    items.forEach(li => {
+      const id = li.dataset.id;
+      const drive = parseInt(li.dataset.drive, 10);
+      let okChip = true;
+      if (chipFilter === 'starred') okChip = starred.has(id);
+      else if (chipFilter === 'under30') okChip = drive < 30;
+      const okCat = (cat === 'all') || (li.dataset.group === cat);
+      const show = okChip && okCat;
+      li.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    emptyState.classList.toggle('show', visible === 0);
+    resultCount.textContent = visible === 38
+      ? 'Showing all 38 — tap a card to open it, tap the star to save it'
+      : 'Showing ' + visible + ' of 38';
+  }
+
+  function applyStarredState(){
     document.querySelectorAll('.star-btn').forEach(btn => {
-      const id = btn.dataset.star;
-      const isStarred = starred.has(id);
-      btn.setAttribute('aria-pressed', isStarred ? 'true' : 'false');
-      btn.textContent = isStarred ? '★' : '☆';
+      const on = starred.has(btn.dataset.star);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★' : '☆';
     });
   }
 
   document.querySelectorAll('.star-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+    btn.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
       const id = btn.dataset.star;
-      if (starred.has(id)) {
-        starred.delete(id);
-      } else {
-        starred.add(id);
-      }
+      starred.has(id) ? starred.delete(id) : starred.add(id);
       saveStarred(Array.from(starred));
       applyStarredState();
-      const activeChip = document.querySelector('.chip[aria-pressed="true"]');
-      if (activeChip && activeChip.dataset.filter === 'starred') {
-        runFilter('starred');
+      if (window.markersById && window.markersById[id]) {
+        window.markersById[id].setIcon(window.pinIcon(id));
       }
+      runFilter();
     });
   });
-
-  applyStarredState();
-
-  const chips = document.querySelectorAll('.chip');
-  const items = document.querySelectorAll('#dayList > li');
-  const emptyState = document.getElementById('emptyState');
-
-  function runFilter(filter) {
-    let visibleCount = 0;
-    items.forEach(li => {
-      const cats = li.dataset.cat.split(' ');
-      const drive = parseInt(li.dataset.drive, 10);
-      const id = li.dataset.id;
-      let show;
-      if (filter === 'all') show = true;
-      else if (filter === 'starred') show = starred.has(id);
-      else if (filter === 'under30') show = drive < 30;
-      else show = cats.includes(filter);
-      li.classList.toggle('hidden', !show);
-      if (show) visibleCount++;
-    });
-    emptyState.classList.toggle('show', visibleCount === 0);
-  }
 
   chips.forEach(chip => {
     chip.addEventListener('click', () => {
-      chips.forEach(c => c.setAttribute('aria-pressed', 'false'));
-      chip.setAttribute('aria-pressed', 'true');
-      runFilter(chip.dataset.filter);
+      chips.forEach(c => c.setAttribute('aria-pressed','false'));
+      chip.setAttribute('aria-pressed','true');
+      runFilter();
     });
   });
+
+  categorySelect.addEventListener('change', runFilter);
+
+  applyStarredState();
+  runFilter();
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-  // Approximate coordinates — good enough for orientation, always confirm final address in your own maps app
+  // Approximate coordinates for orientation — confirm the exact address in your maps app before driving.
   const locations = [
-    {id:1,  lat:45.8043, lng:8.6072, name:"Ispra Lakefront & Lido"},
-    {id:2,  lat:45.7440, lng:8.6060, name:"Palude Bruschera wetland walk"},
-    {id:3,  lat:45.8347, lng:8.5766, name:"Santa Caterina del Sasso"},
-    {id:4,  lat:45.7660, lng:8.5809, name:"Rocca di Angera"},
-    {id:5,  lat:45.7670, lng:8.5850, name:"Angera Lido & promenade"},
-    {id:6,  lat:45.7160, lng:8.6100, name:"Parco Ticino — Golasecca river beach"},
-    {id:7,  lat:45.7280, lng:8.6350, name:"Sesto Calende river promenade"},
-    {id:8,  lat:45.7745, lng:8.5510, name:"Ranco lakefront & harbour"},
-    {id:9,  lat:45.8300, lng:8.7830, name:"Parco Campo dei Fiori"},
+    {id:1, lat:45.8043, lng:8.6072, name:"Ispra Lakefront and Lido"},
+    {id:2, lat:45.744, lng:8.606, name:"Palude Bruschera wetland walk"},
+    {id:3, lat:45.8347, lng:8.5766, name:"Santa Caterina del Sasso"},
+    {id:4, lat:45.766, lng:8.5809, name:"Rocca di Angera — castle and medieval garden"},
+    {id:5, lat:45.767, lng:8.585, name:"Angera Lido and promenade"},
+    {id:6, lat:45.716, lng:8.61, name:"Parco Ticino — Golasecca river beach"},
+    {id:7, lat:45.728, lng:8.635, name:"Sesto Calende — river promenade"},
+    {id:8, lat:45.7745, lng:8.551, name:"Ranco lakefront and harbour"},
+    {id:9, lat:45.83, lng:8.783, name:"Parco Campo dei Fiori — forest and observatory"},
     {id:10, lat:45.8386, lng:8.7639, name:"Sacro Monte di Varese"},
-    {id:11, lat:45.9236, lng:8.5236, name:"Monte Mottarone summit"},
-    {id:12, lat:45.8737, lng:8.5389, name:"Villa Pallavicino Zoo-Park"},
-    {id:13, lat:45.8894, lng:8.5279, name:"Isole Borromee"},
-    {id:14, lat:45.8940, lng:8.5210, name:"Isola dei Pescatori"},
+    {id:11, lat:45.9236, lng:8.5236, name:"Monte Mottarone summit (drive up)"},
+    {id:12, lat:45.8737, lng:8.5389, name:"Villa Pallavicino Zoo-Park, Stresa"},
+    {id:13, lat:45.8894, lng:8.5279, name:"Isole Borromee — Isola Bella and Isola Madre"},
+    {id:14, lat:45.894, lng:8.521, name:"Isola dei Pescatori"},
     {id:15, lat:45.9382, lng:8.5566, name:"Villa Taranto Botanical Gardens"},
-    {id:16, lat:45.9280, lng:8.5460, name:"Riserva Naturale di Fondotoce"},
-    {id:17, lat:45.9440, lng:8.6020, name:"Sacro Monte di Ghiffa"},
-    {id:18, lat:45.7580, lng:8.5620, name:"Rocca di Arona & San Carlone"},
-    {id:19, lat:45.7590, lng:8.5590, name:"Arona lakefront park & Lido"},
-    {id:20, lat:46.0027, lng:8.7439, name:"Luino lakefront & Boschetto"},
-    {id:21, lat:46.1840, lng:8.7830, name:"Cardada–Cimetta (CH)"},
-    {id:22, lat:46.1280, lng:8.7280, name:"Isole di Brissago (CH)"},
-    {id:23, lat:45.8039, lng:8.6069, name:"Kayak / SUP hire — Ranco/Ispra"},
-    {id:24, lat:45.7660, lng:8.5809, name:"Ferry-hopping (Navigazione Laghi)"}
+    {id:16, lat:45.928, lng:8.546, name:"Riserva Naturale di Fondotoce"},
+    {id:17, lat:45.944, lng:8.602, name:"Sacro Monte di Ghiffa"},
+    {id:18, lat:45.758, lng:8.562, name:"Rocca di Arona and the San Carlone statue"},
+    {id:19, lat:45.759, lng:8.559, name:"Arona lakefront park and Lido"},
+    {id:20, lat:46.0027, lng:8.7439, name:"Luino lakefront and Boschetto park"},
+    {id:21, lat:46.184, lng:8.783, name:"Cardada–Cimetta, above Locarno (CH)"},
+    {id:22, lat:46.128, lng:8.728, name:"Isole di Brissago (CH)"},
+    {id:23, lat:45.8039, lng:8.6069, name:"Kayak, SUP or pedalo hire — Ranco/Ispra"},
+    {id:24, lat:45.766, lng:8.5809, name:"Full-day ferry-hopping (Navigazione Laghi)"},
+    {id:25, lat:45.818, lng:8.598, name:"Parco del Golfo della Quassa"},
+    {id:26, lat:45.79, lng:8.579, name:"Lungolago Ranco–Ispra Trail"},
+    {id:27, lat:45.813, lng:8.618, name:"Sport Club 12 Ispra — swimming pool"},
+    {id:28, lat:45.908, lng:8.628, name:"Laveno-Mombello funicular — Sasso del Ferro"},
+    {id:29, lat:45.893, lng:8.665, name:"Cascate di Cittiglio — the Three Waterfalls"},
+    {id:30, lat:45.908, lng:8.8, name:"Cascate di Ferrera — Valganna gorge"},
+    {id:31, lat:45.902, lng:8.755, name:"Pesegh Waterfall — Brinzio / Valcuvia"},
+    {id:32, lat:45.885, lng:8.555, name:"Cascata La Pissarota — near Stresa"},
+    {id:33, lat:46.258, lng:8.836, name:"Valle Verzasca (CH) — river pools"},
+    {id:34, lat:46.383, lng:8.515, name:"Val Bavona and Foroglio Waterfall (CH)"},
+    {id:35, lat:46.247, lng:8.708, name:"Val Maggia (CH) — swim and picnic hopping"},
+    {id:36, lat:46.172, lng:8.705, name:"Centovalli railway (CH)"},
+    {id:37, lat:46.0037, lng:8.9511, name:"Lake Lugano (CH)"},
+    {id:38, lat:46.017, lng:10.013, name:"Cascate del Serio — Bergamo Alps"}
   ];
 
-  const map = L.map('map', { scrollWheelZoom: false }).setView([45.86, 8.62], 10);
-
+  const map = L.map('map', { scrollWheelZoom:false }).setView([45.95, 8.70], 9);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
     maxZoom: 18
   }).addTo(map);
 
-  function pinIcon(id) {
-    const starredClass = starred.has(String(id)) ? ' is-starred' : '';
-    return L.divIcon({
-      className: 'num-pin' + starredClass,
-      html: `<span>${id}</span>`,
-      iconSize: [26, 26],
-      iconAnchor: [13, 13]
-    });
-  }
+  window.pinIcon = function(id){
+    const cls = starred.has(String(id)) ? 'num-pin is-starred' : 'num-pin';
+    return L.divIcon({ className: cls, html: '<span>' + id + '</span>', iconSize:[26,26], iconAnchor:[13,13] });
+  };
 
-  const markersById = {};
-
+  window.markersById = {};
   locations.forEach(loc => {
-    const marker = L.marker([loc.lat, loc.lng], { icon: pinIcon(loc.id) }).addTo(map);
-    const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}`;
-    marker.bindPopup(
-      `<strong>${loc.id}. ${loc.name}</strong><br>
-       <a href="${gmapsUrl}" target="_blank" rel="noopener">Open in Google Maps ↗</a><br>
-       <button class="popup-jump" data-jump="${loc.id}" type="button">View details ↓</button>`
-    );
-    markersById[loc.id] = marker;
+    const m = L.marker([loc.lat, loc.lng], { icon: window.pinIcon(loc.id) }).addTo(map);
+    const g = 'https://www.google.com/maps/search/?api=1&query=' + loc.lat + ',' + loc.lng;
+    m.bindPopup('<strong>' + loc.id + '. ' + loc.name + '</strong><br>' +
+      '<a href="' + g + '" target="_blank" rel="noopener">Open in Google Maps &#8599;</a><br>' +
+      '<button class="popup-jump" data-jump="' + loc.id + '" type="button">View details &#8595;</button>');
+    window.markersById[String(loc.id)] = m;
   });
 
-  map.on('popupopen', (e) => {
-    const node = e.popup.getElement();
-    const btn = node && node.querySelector('.popup-jump');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.jump;
-        const li = document.querySelector(`li[data-id="${id}"]`);
-        if (li) {
-          const details = li.querySelector('details');
-          details.open = true;
-          li.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    }
-  });
-
-  // Refresh pin colour (gold) when starring changes, without duplicating the star-toggle logic above
-  document.querySelectorAll('.star-btn').forEach(btn => {
+  map.on('popupopen', e => {
+    const btn = e.popup.getElement() && e.popup.getElement().querySelector('.popup-jump');
+    if (!btn) return;
     btn.addEventListener('click', () => {
-      const id = btn.dataset.star;
-      const marker = markersById[id];
-      if (marker) marker.setIcon(pinIcon(id));
+      const li = document.querySelector('li[data-id="' + btn.dataset.jump + '"]');
+      if (!li) return;
+      if (li.classList.contains('hidden')) {
+        categorySelect.value = 'all';
+        document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed','false'));
+        document.querySelector('.chip[data-filter="all"]').setAttribute('aria-pressed','true');
+        runFilter();
+      }
+      li.querySelector('details').open = true;
+      li.scrollIntoView({ behavior:'smooth', block:'center' });
     });
   });
 </script>
